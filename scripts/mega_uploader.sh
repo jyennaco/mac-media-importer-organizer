@@ -111,6 +111,10 @@ function kill_process_by_pid() {
 # MAIN
 ###############################################################################
 
+# Ensure the mantis command exists
+which mantis >> /dev/null 2>&1
+if [ $? -ne 0 ]; then echo "ERROR: Command not found [mantis], please activate your venv or install mantis"; exit 1; fi
+
 # If -force was provided, skip this prompt
 if [[ "${force}" == "-force" ]]; then
     :
