@@ -35,7 +35,7 @@ extensions = {
     ],
     'audio': [
         'aac',
-        'flac'
+        'flac',
         'm4a',
         'm4p',
         'mp3',
