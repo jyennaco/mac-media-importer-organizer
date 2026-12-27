@@ -348,6 +348,8 @@ class Importer(threading.Thread):
         log.info('Importing file {f} to: {t}'.format(f=media_file.file_path, t=target_path))
         try:
             shutil.copy2(src=media_file.file_path, dst=target_path)
+            # copy2 keeps the source mode, so add read access for Plex and other accounts
+            os.chmod(target_path, os.stat(target_path).st_mode | 0o044)
         except Exception as exc:
             raise ArchiverError('Problem importing file [{f}] to: {t}'.format(
                 f=media_file.file_path, t=target_path)) from exc
